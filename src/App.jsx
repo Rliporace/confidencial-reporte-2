@@ -5,6 +5,7 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   BarChart3,
+  CalendarDays,
   Eye,
   Gauge,
   MousePointerClick,
@@ -12,301 +13,354 @@ import {
   Search,
   Sparkles,
   Target,
-  TrendingDown,
   TrendingUp,
   Users,
+  Zap,
 } from "lucide-react";
 
 const periodInfo = {
-  current: "8 — 14 may 2026",
-  previous: "1 — 7 may 2026",
-  label: "Confidencial · Reporte semanal #2",
+  current: "15 — 21 may 2026",
+  previous: "8 — 14 may 2026",
+  label: "Confidencial · Reporte semanal #3",
 };
 
 const summaryKpis = [
   {
+    label: "Usuarios nuevos",
+    value: "503",
+    previous: "361",
+    change: "+39,3%",
+    direction: "up",
+    note: "más audiencia nueva",
+  },
+  {
     label: "Usuarios activos",
-    value: "389",
-    previous: "1.294",
-    change: "-69,9%",
-    direction: "down",
-    note: "menor alcance general",
+    value: "553",
+    previous: "403",
+    change: "+37,2%",
+    direction: "up",
+    note: "mayor alcance real",
+  },
+  {
+    label: "Sesiones",
+    value: "1.002",
+    previous: "803",
+    change: "+24,8%",
+    direction: "up",
+    note: "más visitas al sitio",
   },
   {
     label: "Vistas",
-    value: "2.387",
-    previous: "3.470",
-    change: "-31,2%",
-    direction: "down",
-    note: "consumo total",
+    value: "2.918",
+    previous: "2.560",
+    change: "+14%",
+    direction: "up",
+    note: "más consumo total",
   },
   {
     label: "Interacción",
-    value: "41,15%",
-    previous: "36,19%",
-    change: "+4,96 pts",
-    direction: "up",
-    note: "mejora en calidad de sesión",
+    value: "44,21%",
+    previous: "50,81%",
+    change: "-6,6 pts",
+    direction: "down",
+    note: "menor calidad proporcional",
   },
   {
-    label: "Duración media",
-    value: "11:38",
-    previous: "04:19",
-    change: "+7:19",
+    label: "Eventos registrados",
+    value: "10.766",
+    previous: "8.240",
+    change: "+30,7%",
     direction: "up",
-    note: "lectura más profunda",
+    note: "más actividad total",
   },
-  {
-    label: "Organic Search",
-    value: "204",
-    previous: "135",
-    change: "+51,1%",
-    direction: "up",
-    note: "sesiones desde Google",
-  },
-  {
-    label: "Eventos por sesión",
-    value: "9,94",
-    previous: "6,89",
-    change: "+44,3%",
-    direction: "up",
-    note: "mayor actividad por visita",
-  },
+];
+
+const peakKpis = [
+  { label: "Vistas", value: "591", note: "pico diario" },
+  { label: "Sesiones", value: "329", note: "32,8% del total semanal" },
+  { label: "Usuarios activos", value: "242", note: "mayor alcance del período" },
+  { label: "t.co / referral", value: "214", note: "sesiones desde X/Twitter" },
 ];
 
 const seoKpis = [
-  { label: "Clics desde Google", value: "54", note: "tráfico orgánico" },
-  { label: "Impresiones", value: "880", note: "visibilidad en resultados" },
-  { label: "CTR", value: "6,14%", note: "clics sobre impresiones" },
-  { label: "Posición media", value: "7,39", note: "zona competitiva" },
+  { label: "Clics desde Google", value: "63", note: "tráfico orgánico" },
+  { label: "Impresiones", value: "1.095", note: "visibilidad en resultados" },
+  { label: "CTR", value: "5,75%", note: "clics sobre impresiones" },
+  { label: "Posición media", value: "8,58", note: "primera página / zona competitiva" },
 ];
 
 const eventKpis = [
-  { label: "Eventos registrados", value: "7.995", note: "medición GA4" },
-  { label: "Eventos por sesión", value: "10,04", note: "acciones promedio" },
-  { label: "Sesiones con interacción", value: "316", note: "visitas activas" },
-  { label: "Scroll registrado", value: "394", note: "135 usuarios" },
+  { label: "Eventos registrados", value: "11.562", note: "actividad GA4 total" },
+  { label: "Eventos por sesión", value: "10,31", note: "acciones promedio" },
+  { label: "Scroll registrado", value: "508", note: "209 usuarios" },
+  { label: "Sesiones con interacción", value: "443", note: "lectura + actividad" },
+];
+
+const thisWeekCards = [
+  {
+    icon: TrendingUp,
+    title: "Creció la audiencia",
+    text: "Subieron usuarios nuevos, activos, sesiones, vistas y eventos totales frente a la semana anterior.",
+  },
+  {
+    icon: AlertTriangle,
+    title: "Bajó la calidad proporcional",
+    text: "El tráfico creció más rápido que las sesiones con interacción: más entrada, pero menos profundidad relativa.",
+  },
+  {
+    icon: Zap,
+    title: "X/Twitter explicó el pico",
+    text: "El 18M, t.co / referral concentró el mayor volumen de sesiones y marcó el punto alto de la semana.",
+  },
+  {
+    icon: Target,
+    title: "Monteoliva/Médicus fue la nota de alcance",
+    text: "Funcionó como principal puerta de entrada y trajo una base fuerte de usuarios nuevos.",
+  },
+  {
+    icon: MousePointerClick,
+    title: "La Home sostuvo la navegación",
+    text: "La portada volvió a funcionar como núcleo de recorrido, permanencia, eventos y vistas por sesión.",
+  },
 ];
 
 const reachNotes = [
   {
-    title: "Furlán quedó expuesto en la pelea electoral de la UOM nacional",
+    title: "Sospechas: Monteoliva en la mira por la millonaria adjudicación a Médicus",
     badge: "Mayor alcance",
-    metric: "62 vistas · 47 sesiones",
-    insight: "Lideró el alcance pese a haber sido publicada el 13 de mayo: tracción inicial rápida.",
-    action: "Revisar apertura, estructura y enlaces internos para mejorar interacción.",
-    category: "Gremiales",
-    image: "/images/furlan-uom.jpg",
-  },
-  {
-    title: "Mercado Libre y los medicamentos: la guerra silenciosa que divide al Gobierno",
-    badge: "Alcance + lectura",
-    metric: "55 vistas · 62,07% interacción",
-    insight: "Una de las notas más sólidas: combina volumen, interacción y eventos por sesión.",
-    action: "Escalar el eje medicamentos, Gobierno y regulación sanitaria.",
+    metric: "413 vistas · 335 sesiones",
+    insight: "Fue la principal puerta de entrada del período y explicó buena parte del pico del 18M.",
+    action: "Abrir un sistema en relación a <<Médicus>>, salud, adjudicaciones y fuerzas de seguridad para aumentar navegación posterior.",
     category: "Salud y poder",
-    image: "/images/mercado-libre-medicamentos.jpg",
+    image: "/images/medicus-sospechas.jpg",
   },
   {
-    title: "Explosiva denuncia: apuntan a Bullrich por presiones a jueces",
-    badge: "Volumen relativo",
-    metric: "44 vistas · 06:08 duración",
-    insight: "Tiene permanencia alta, pero baja interacción: buena lectura pasiva, baja recirculación.",
-    action: "Agregar contexto, relacionados judiciales y llamados a seguir leyendo.",
+    title: "Lugones y Stivelman: la trama oscura detrás de los negocios en la salud",
+    badge: "Tracción reciente",
+    metric: "94 vistas · 70 sesiones",
+    insight: "Publicada el 21/05, mostró tráfico inicial fuerte pero todavía necesita más horas de lectura para cerrar diagnóstico.",
+    action: "Monitorear 24/48 horas y conectar con <<Médicus>> / salud / Estado.",
+    category: "Salud y negocios",
+    image: "/images/stivelman-lugones.jpg",
+  },
+  {
+    title: "Trump suma al CEO de Nvidia en su visita a China",
+    badge: "Arrastre",
+    metric: "66 vistas · 07:20 duración",
+    insight: "Nota del 13/05 que sostuvo lectura durante el período, con buena permanencia relativa.",
+    action: "Revisar si conviene recircular cuando IA, China o Nvidia vuelvan a entrar en agenda.",
+    category: "Internacional",
+    image: "/images/trump-suma.jpg",
+  },
+  {
+    title: "Una denuncia explosiva apunta contra Elena Cristina Nolasco Highton por vuelos privados con Toviggino",
+    badge: "Entrada inicial",
+    metric: "44 vistas · 36 sesiones",
+    insight: "Publicada el 21/05, tuvo buen volumen inicial, aunque presenta señales de medición a revisar.",
+    action: "No cerrarla como bajo rendimiento: observar scroll, interacción y recirculación en las próximas 24/48 horas.",
     category: "Judiciales",
-    image: "/images/denuncia-bullrich.jpg",
+    image: "/images/denuncia-explosiva.jpg",
   },
   {
-    title: "Adorni y una denuncia que apunta a Casa Rosada y a Peter Thiel",
-    badge: "Caso atípico",
-    metric: "39 vistas · 4 usuarios activos",
-    insight: "Pieza anterior al período: puede reflejar tráfico residual o recirculación puntual.",
-    action: "Monitorear fuente, accesos repetidos y comportamiento por canal.",
-    category: "Política",
-    image: "/images/adorni-casa-rosada.jpg",
-  },
-  {
-    title: "Saber parar: la ley olvidada de la política que quiere gobernar",
-    badge: "Entrada secundaria",
-    metric: "35 vistas · 30 sesiones",
-    insight: "Sostuvo presencia durante el período con interacción media y tráfico residual.",
-    action: "Conectar con notas de análisis político y continuidad temática.",
-    category: "Análisis",
-    image: "/images/saber-parar.jpg",
+    title: "Fesintras activa un paro y desafía al Gobierno de Javier Milei por la salud",
+    badge: "Volumen relativo",
+    metric: "38 vistas · 32 sesiones",
+    insight: "Entró al ranking por volumen, pero mostró menor profundidad e interacción que otras notas del período.",
+    action: "Mejorar contexto, primer scroll y enlaces a otras notas de salud y conflicto gremial.",
+    category: "Salud / gremiales",
+    image: "/images/fesintras-paro.jpg",
   },
 ];
 
 const depthNotes = [
   {
-    title: "El PRO de Mauricio Macri se aleja de Milei y reclama otro rumbo",
-    badge: "Máxima interacción",
-    metric: "90,91% interacción · 05:41",
-    insight: "La mejor interacción pura del período, aunque con muestra reducida.",
-    action: "Usar como señal cualitativa para seguimiento de interna PRO / Milei.",
+    title: "AFA bajo presión: la causa que incomoda a Toviggino",
+    badge: "Mejor lectura",
+    metric: "93,33% interacción · 06:42",
+    insight: "Alta interacción, buena duración y excelente rendimiento orgánico con bajo volumen de impresiones.",
+    action: "Recircular si el tema AFA / Toviggino vuelve a agenda y enlazar con notas judiciales relacionadas.",
+    category: "Judiciales / AFA",
+    image: "/images/afa-toviggino.jpg",
+  },
+  {
+    title: "El negocio del fin del mundo: Gustavo Elías y Sergio Massa en la mira por el control del puerto",
+    badge: "Lectura + SEO",
+    metric: "77,27% interacción · 18,42% CTR",
+    insight: "No lideró en volumen, pero combinó interacción, permanencia y buen rendimiento en Search Console.",
+    action: "Actualizar o recircular como pieza de investigación con vida útil orgánica.",
+    category: "Política y negocios",
+    image: "/images/negocio-fin-mundo-massa.jpg",
+  },
+  {
+    title: "Alberto Fernández trató de cipayo a Milei y defendió a la periodista Débora Plager",
+    badge: "Buena permanencia",
+    metric: "71,43% interacción · 04:16",
+    insight: "Tuvo escala chica pero una lectura cualitativamente sólida: interacción, duración y eventos por sesión.",
+    action: "Aprovecharlo como contenido político de recirculación cuando reaparezcan cruces entre expresidentes y Milei.",
     category: "Política",
-    image: "/images/pro-macri.jpg",
+    image: "/images/alberto-cipayo.jpg",
   },
   {
-    title: "ARCA y PSA desbarataron una ruta narco con courier hacia Europa",
-    badge: "Mayor permanencia",
-    metric: "81,82% interacción · 07:52",
-    insight: "Alta interacción y una de las duraciones más fuertes entre las notas analizadas.",
-    action: "Reforzar seguridad, aduana y crimen organizado como línea SEO/editorial.",
-    category: "Seguridad",
-    image: "/images/arca-psa.jpg",
+    title: "La empresa Dota vinculada a la familia Milei es la empresa de transporte que más subsidios recibe",
+    badge: "Buena lectura",
+    metric: "63,64% interacción · 04:55",
+    insight: "Mostró permanencia y además aparece como oportunidad SEO por impresiones con bajo CTR.",
+    action: "Optimizar título SEO y conectar con subsidios, transporte y familia Milei.",
+    category: "Transporte / subsidios",
+    image: "/images/dota-milei.jpg",
   },
   {
-    title: "Medicus controlará el millonario esquema sanitario de las fuerzas federales",
-    badge: "Buena base",
-    metric: "69,57% interacción · 05:33",
-    insight: "Combina buena lectura, señal SEO y eje sensible de salud/fuerzas federales.",
-    action: "Actualizar y enlazar con Superintendencia, Stivelman y sistema sanitario.",
-    category: "Salud y poder",
-    image: "/images/medicus-stivelman.jpg",
-  },
-  {
-    title: "Las mujeres de Adorni: nombres, internas, privilegios y presuntos affaires",
-    badge: "Tracción reciente",
-    metric: "59,09% interacción · 06:35",
-    insight: "Publicada el 13 de mayo, mostró buena permanencia en poco tiempo.",
-    action: "Monitorear si el tema escala o queda como pico de coyuntura.",
-    category: "Política",
-    image: "/images/mujeres-adorni.jpg",
-  },
-  {
-    title: "Mercado Libre y los medicamentos: la guerra silenciosa que divide al Gobierno",
-    badge: "Lectura equilibrada",
-    metric: "62,07% interacción · 6,41 eventos/sesión",
-    insight: "No solo trajo volumen: también sostuvo una buena calidad de sesión.",
-    action: "Convertir el tema en cluster de seguimiento.",
-    category: "Salud y regulación",
-    image: "/images/mercado-libre-medicamentos.jpg",
+    title: "Fred Machado cerró un acuerdo de culpabilidad en Texas y Milei quedó expuesto",
+    badge: "Lectura en escala chica",
+    metric: "72,22% interacción · 03:10",
+    insight: "No fue masiva, pero tuvo buena interacción y lectura relativa dentro del grupo de notas políticas/judiciales.",
+    action: "Mantenerla enlazada si el caso Fred Machado vuelve a generar agenda judicial o política.",
+    category: "Judiciales",
+    image: "/images/fred-machado-texas.jpg",
   },
 ];
 
 const entryPages = [
   {
+    title: "Sospechas: Monteoliva en la mira por la millonaria adjudicación a Médicus",
+    badge: "Puerta principal",
+    metric: "335 sesiones · 249 usuarios",
+    insight: "Fue la mayor puerta de entrada del período y concentró una parte central del pico del 18M.",
+    action: "Transformar esa entrada en recorrido: relacionados, notas satélite y enlaces internos arriba del primer scroll.",
+    category: "Entrada editorial",
+    image: "/images/medicus-sospechas.jpg",
+  },
+  {
     title: "Home / Confidencial.ar",
     badge: "Nodo central",
-    metric: "1.279 vistas · 238 sesiones",
-    insight: "La portada funcionó como núcleo de navegación: 23:34 de duración media y 5,37 vistas por sesión.",
-    action: "Cuidar jerarquía editorial, módulos internos y distribución visual.",
+    metric: "1.673 vistas · 29:18 duración",
+    insight: "La portada no solo recibió tráfico: sostuvo navegación, eventos, scroll y casi 8 vistas por sesión.",
+    action: "Cuidar jerarquía, módulos internos y orden visual: la Home distribuye el recorrido.",
     category: "Home",
     image: "/images/confidencial-home.jpg",
   },
   {
-    title: "La Justicia frenó la elección del SUP y escaló la interna gremial",
-    badge: "Entrada gremial",
-    metric: "44 sesiones · 43 usuarios",
-    insight: "Funcionó como puerta de entrada, pero con baja interacción posterior.",
-    action: "Sumar contexto, enlaces a gremiales y continuidad de conflicto sindical.",
-    category: "Gremiales",
-    image: "/images/justicia-sup.jpg",
+    title: "Lugones y Stivelman: la trama oscura detrás de los negocios en la salud",
+    badge: "Entrada reciente",
+    metric: "70 sesiones · 57 usuarios",
+    insight: "Aparece como puerta de entrada nueva, con scroll registrado pese a una interacción inicial baja.",
+    action: "Monitorear evolución y reforzar enlaces al area de salud y adjudicaciones.",
+    category: "Salud y negocios",
+    image: "/images/stivelman-lugones.jpg",
   },
   {
-    title: "Saber parar: la ley olvidada de la política que quiere gobernar",
-    badge: "Entrada secundaria",
-    metric: "43 sesiones · 34,88% interacción",
-    insight: "Entrada con mejor interacción relativa que otras puertas editoriales del período.",
-    action: "Enlazar con análisis político y notas interpretativas.",
-    category: "Análisis",
-    image: "/images/saber-parar.jpg",
+    title: "Trump suma al CEO de Nvidia en su visita a China",
+    badge: "Entrada por arrastre",
+    metric: "43 sesiones · 07:20 duración",
+    insight: "Publicada antes del período, siguió trayendo navegación con buena permanencia.",
+    action: "Recircular cuando IA, China o Nvidia vuelvan a estar en tendencia.",
+    category: "Internacional",
+    image: "/images/denuncia-explosiva.jpg",
   },
   {
-    title: "Furlán quedó expuesto en la pelea electoral de la UOM nacional",
-    badge: "Tracción rápida",
-    metric: "47 sesiones · publicada el 13/5",
-    insight: "En poco tiempo entró al ranking de alcance y también registró scroll destacado.",
-    action: "Optimizar retención para aprovechar mejor la entrada inicial.",
-    category: "Gremiales",
-    image: "/images/furlan-uom.jpg",
+    title: "Una denuncia explosiva apunta contra Highton por vuelos privados con Toviggino",
+    badge: "Entrada inicial",
+    metric: "36 sesiones · 28 usuarios",
+    insight: "Tuvo buen ingreso para ser del 21/05, pero todavía requiere más tiempo para evaluar profundidad real.",
+    action: "Revisar medición, scroll y comportamiento posterior antes de clasificarla como baja interacción.",
+    category: "Judiciales",
+    image: "/images/denuncia-explosiva.jpg",
   },
 ];
 
 const balanceNotes = [
   {
-    title: "Mercado Libre y los medicamentos: la guerra silenciosa que divide al Gobierno",
+    title: "El negocio del fin del mundo: Gustavo Elías y Sergio Massa en la mira por el control del puerto",
     badge: "Mejor equilibrio",
-    metric: "55 vistas · 62,07% interacción",
-    insight: "La pieza más sólida por combinación de alcance, interacción y eventos por sesión.",
-    action: "Escalar con notas relacionadas sobre medicamentos, regulación y Gobierno.",
-    category: "Salud y regulación",
-    image: "/images/mercado-libre-medicamentos.jpg",
+    metric: "77,27% interacción · posición 4,47",
+    insight: "Combina lectura, eventos, SEO y vida útil: una de las piezas más sanas del período.",
+    action: "Usarla como base para una línea sobre negocios portuarios, política y control estatal.",
+    category: "Política y negocios",
+    image: "/images/negocio-fin-mundo-massa.jpg",
   },
   {
-    title: "Medicus controlará el millonario esquema sanitario de las fuerzas federales",
+    title: "AFA bajo presión: la causa que incomoda a Toviggino",
     badge: "SEO + lectura",
-    metric: "9 clics Google · 69,57% interacción",
-    insight: "Buena señal cruzada: responde en Google y sostiene permanencia dentro del sitio.",
-    action: "Reforzar el eje salud, fuerzas federales y Superintendencia.",
-    category: "Salud y poder",
-    image: "/images/medicus-stivelman.jpg",
+    metric: "93,33% interacción · posición 2,22",
+    insight: "Bajo volumen, pero excelente calidad relativa: alta interacción, duración y conversión orgánica.",
+    action: "Recircular ante cualquier novedad sobre AFA, Toviggino o la causa judicial.",
+    category: "Judiciales / AFA",
+    image: "/images/afa-toviggino.jpg",
   },
   {
-    title: "Las mujeres de Adorni: nombres, internas, privilegios y presuntos affaires",
-    badge: "Reciente + permanencia",
-    metric: "33 vistas · 06:35 duración",
-    insight: "Publicada al final del período, mostró una lectura más profunda que el promedio.",
-    action: "Observar si genera seguimiento o solo interés coyuntural.",
+    title: "Alberto Fernández trató de cipayo a Milei y defendió a Débora Plager",
+    badge: "Equilibrio político",
+    metric: "71,43% interacción · 04:16",
+    insight: "Una nota chica, pero con buena combinación de interacción, duración y eventos por sesión.",
+    action: "Conectarla con cruces políticos, archivo Milei / Alberto y agenda mediática.",
     category: "Política",
-    image: "/images/mujeres-adorni.jpg",
+    image: "/images/alberto-cipayo.jpg",
   },
   {
-    title: "ARCA y PSA desbarataron una ruta narco con courier hacia Europa",
-    badge: "Alta calidad",
-    metric: "81,82% interacción · 07:52",
-    insight: "Señal fuerte de interés en seguridad y crimen organizado.",
-    action: "Construir cobertura relacionada con Aduana, PSA, courier y Europa.",
-    category: "Seguridad",
-    image: "/images/arca-psa.jpg",
+    title: "La empresa Dota vinculada a la familia Milei es la empresa de transporte que más subsidios recibe",
+    badge: "SEO potencial",
+    metric: "63,64% interacción · 51 impresiones",
+    insight: "Tiene buena lectura relativa y oportunidad de mejorar CTR desde Google.",
+    action: "Optimizar snippet y reforzar enlaces internos sobre subsidios y transporte.",
+    category: "Transporte / subsidios",
+    image: "/images/dota-milei.jpg",
   },
   {
-    title: "Los hijos de Jorge Macri compraron un campo en Río Negro",
-    badge: "Vida útil extendida",
-    metric: "58,33% interacción · 04:21",
-    insight: "Nota antigua que todavía conserva señales de interés orgánico y lectura.",
-    action: "Monitorear tráfico residual y enlazar si reaparece el tema.",
-    category: "Política",
-    image: "/images/macri-hijos-propiedad.jpg",
+    title: "Manuel Quintar, el Tesla VIP y las dudas sobre un patrimonio millonario",
+    badge: "Lectura intensa",
+    metric: "62,5% interacción · 09:36",
+    insight: "Bajo volumen, pero señales de profundidad muy altas en duración, eventos y vistas por sesión.",
+    action: "Recircular como pieza de patrimonio, privilegios y política provincial.",
+    category: "Política / patrimonio",
+    image: "/images/manuel-quintar.jpg",
   },
 ];
 
 const adjustmentNotes = [
   {
-    title: "Furlán quedó expuesto en la pelea electoral de la UOM nacional",
+    title: "Sospechas: Monteoliva en la mira por la millonaria adjudicación a Médicus",
     badge: "Prioridad",
-    metric: "62 vistas · 14,89% interacción",
-    insight: "Alta tracción inicial, pero baja interacción. No es una nota débil: es una oportunidad clara de optimización.",
-    action: "Revisar primer scroll, subtítulos, enlaces internos y continuidad temática.",
+    metric: "335 sesiones · 1,26 vistas/sesión",
+    insight: "No fue tráfico vacío: tuvo scroll y lectura. Pero no derivó suficiente navegación posterior.",
+    action: "Agregar enlaces visibles hacia notas relacionadas y construir un sistema alrededor de Médicus / salud / adjudicaciones.",
     category: "Ajuste editorial",
-    image: "/images/furlan-uom.jpg",
+    image: "/images/medicus-sospechas.jpg",
   },
   {
-    title: "Explosiva denuncia: apuntan a Bullrich por presiones a jueces",
-    badge: "Buena permanencia",
-    metric: "06:08 duración · 25% interacción",
-    insight: "La gente permanece, pero no genera suficiente interacción o recirculación.",
-    action: "Agregar contexto judicial, relacionados y llamados a seguir leyendo.",
-    category: "Judiciales",
-    image: "/images/denuncia-bullrich.jpg",
-  },
-  {
-    title: "La Justicia frenó la elección del SUP y escaló la interna gremial",
-    badge: "Buen SEO, baja retención",
-    metric: "23,53% CTR · 15,91% interacción",
-    insight: "Convierte bien desde Google, pero después necesita mejor profundidad de navegación.",
-    action: "Trabajar contexto, enlaces gremiales y estructura de lectura.",
-    category: "Gremiales",
-    image: "/images/justicia-sup.jpg",
-  },
-  {
-    title: "Adorni y una denuncia que apunta a Casa Rosada y a Peter Thiel",
+    title: "Lugones y Stivelman: la trama oscura detrás de los negocios en la salud",
     badge: "Monitorear",
-    metric: "39 vistas · 4 usuarios activos",
-    insight: "Caso atípico: pocas personas concentraron varias sesiones o accesos.",
-    action: "Revisar fuente de tráfico y comportamiento acumulado.",
-    category: "Política",
-    image: "/images/adorni-casa-rosada.jpg",
+    metric: "70 sesiones · 1,43% interacción",
+    insight: "Muy reciente: el bajo engagement no alcanza todavía para cerrar diagnóstico, pero requiere seguimiento.",
+    action: "Revisar primer scroll, titulares internos y enlaces alrededor de salud.",
+    category: "Ajuste editorial",
+    image: "/images/stivelman-lugones.jpg",
+  },
+  {
+    title: "Fesintras activa un paro y desafía al Gobierno de Javier Milei por la salud",
+    badge: "Baja profundidad",
+    metric: "25% interacción · 1,19 vistas/sesión",
+    insight: "Entró al ranking por volumen relativo, pero no generó suficiente continuidad de lectura.",
+    action: "Sumar contexto, relacionados gremiales y lectura de conflicto sanitario.",
+    category: "Salud / gremiales",
+    image: "/images/fesintras-paro.jpg",
+  },
+  {
+    title: "La Hidrovía de los Caputo: denuncian una licitación dibujada por USD 7.000 millones",
+    badge: "Reciente",
+    metric: "0% interacción · 02:46 duración",
+    insight: "Publicada el 21/05: aparece con señales contradictorias entre interacción, duración y eventos.",
+    action: "No cerrarla todavía: revisar comportamiento en 24/48 horas y validar medición.",
+    category: "Ajuste editorial",
+    image: "/images/hidrovia-caputo-denuncia-penal.jpg",
+  },
+  {
+    title: "Google acelera su IA: del buscador al nuevo sistema de vigilancia inteligente",
+    badge: "Tema potente",
+    metric: "0% interacción · 03:47 duración",
+    insight: "Muy reciente y con señales de scroll: puede necesitar más tiempo y mejor distribución.",
+    action: "Recircular con enfoque geopolítico/tecnológico y revisar enlaces internos.",
+    category: "Tecnología",
+    image: "/images/google-demis.jpg",
   },
 ];
 
@@ -314,38 +368,47 @@ const seoNotes = [
   {
     title: "Home / Confidencial.ar",
     badge: "Alta visibilidad",
-    metric: "336 impresiones · 3,87% CTR",
-    insight: "La Home es la página más visible en Google, pero todavía convierte poco en clics.",
-    action: "Optimizar title, descripción y propuesta de valor de marca.",
+    metric: "389 impresiones · 3,34% CTR",
+    insight: "La Home fue la página más visible en Google, pero todavía convierte poco en clics.",
+    action: "Optimizar title, meta description y propuesta de valor de marca.",
     category: "Oportunidad SEO",
     image: "/images/confidencial-home.jpg",
   },
   {
-    title: "Feriado local en Buenos Aires",
-    badge: "Búsqueda de servicio",
-    metric: "77 impresiones · 3,9% CTR",
-    insight: "Buena posición e impresiones, pero baja conversión a clics.",
-    action: "Ajustar título, fecha, localidad y respuesta directa a la búsqueda.",
-    category: "Servicio",
-    image: "/images/feriado-buenos.jpg",
-  },
-  {
-    title: "Medicus controlará el millonario esquema sanitario de las fuerzas federales",
+    title: "Médicus / salud / adjudicaciones",
     badge: "Potencial de escala",
-    metric: "117 impresiones · 9 clics",
-    insight: "Buen rendimiento inicial y oportunidad de ampliar el cluster salud/fuerzas.",
-    action: "Actualizar, enlazar y producir seguimiento editorial.",
+    metric: "Medicus fuerzas de seguridad · 33,33% CTR",
+    insight: "El tema combinó tracción social, consultas orgánicas y varias notas relacionadas.",
+    action: "Crear enlaces internos, actualizar piezas y producir seguimientos orientados a búsqueda.",
     category: "Salud y poder",
-    image: "/images/medicus-stivelman.jpg",
+    image: "/images/medicus-fuerzas-seguridad.jpg",
   },
   {
-    title: "La Justicia frenó la elección del SUP",
-    badge: "Buen CTR",
-    metric: "23,53% CTR · posición 4",
-    insight: "Google la convierte bien; la oportunidad está después del clic.",
-    action: "Mejorar retención y recirculación dentro de la nota.",
-    category: "Gremiales",
-    image: "/images/justicia-sup.jpg",
+    title: "La empresa Dota vinculada a la familia Milei es la empresa de transporte que más subsidios recibe",
+    badge: "CTR mejorable",
+    metric: "51 impresiones · 1,96% CTR",
+    insight: "Google ya la muestra, pero pocos usuarios hacen clic: oportunidad clara de snippet.",
+    action: "Revisar título SEO, bajada y promesa informativa en resultados.",
+    category: "Transporte / subsidios",
+    image: "/images/dota-milei.jpg",
+  },
+  {
+    title: "El negocio del fin del mundo: Gustavo Elías y Sergio Massa en la mira por el control del puerto",
+    badge: "Buen rendimiento",
+    metric: "18,42% CTR · posición 4,47",
+    insight: "Una de las mejores señales SEO del período: buen CTR y buena posición media.",
+    action: "Actualizar, enlazar y sostener como contenido con vida útil orgánica.",
+    category: "Política y negocios",
+    image: "/images/negocio-fin-mundo-massa.jpg",
+  },
+  {
+    title: "AFA bajo presión: la causa que incomoda a Toviggino",
+    badge: "Alta conversión",
+    metric: "55,56% CTR · posición 2,22",
+    insight: "Poco volumen, pero excelente conversión desde Google.",
+    action: "Aprovechar el posicionamiento si el caso escala o vuelve a circular.",
+    category: "Judiciales / AFA",
+    image: "/images/afa-toviggino.jpg",
   },
 ];
 
@@ -364,11 +427,11 @@ const tabDescriptions = {
   depth:
     "Estas notas no ganan por cantidad sino por atención. Son las piezas donde el lector parece haber encontrado más motivo para quedarse.",
   entry:
-    "Estas páginas muestran por dónde entra la audiencia. La portada funciona como distribuidora; algunas notas y búsquedas simples actúan como puertas laterales hacia el medio.",
+    "Estas páginas muestran por dónde entra la audiencia. Una nota puede atraer tráfico; la Home puede distribuirlo y convertirlo en recorrido.",
   balance:
-    "Acá están las notas más equilibradas: no dependen de una sola métrica. Tienen algo de llegada, algo de lectura y señales suficientes como para mirar qué hicieron bien.",
+    "Acá están las notas más equilibradas: no dependen de una sola métrica. Tienen algo de llegada, lectura, eventos, scroll o señales SEO.",
   adjustment:
-    "Estas notas no fallaron necesariamente: dejaron una pregunta. Atrajeron o circularon, pero podrían haber convertido mejor esa visita en lectura, recorrido o continuidad.",
+    "Estas notas no fallaron necesariamente: dejaron una pregunta. Atrajeron o circularon, pero podrían convertir mejor esa visita en lectura, recorrido o continuidad.",
   seo:
     "Estas páginas muestran dónde Google ya abrió una ventana. Algunas necesitan mejorar el clic; otras pueden crecer si se las actualiza, enlaza o convierte en serie.",
 };
@@ -431,9 +494,7 @@ function NoteCard({ item, index }) {
             }}
           />
         )}
-
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/5" />
-
         <div className="relative z-10 flex h-full items-end p-4">
           <div>
             <span className="mb-2 inline-flex rounded-full bg-white/20 px-3 py-1 text-xs font-bold backdrop-blur">
@@ -489,7 +550,7 @@ export default function ConfidencialLanding() {
               Informe de rendimiento digital
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-xl">
-              Una lectura editorial de la semana: qué perdió volumen, qué ganó profundidad y qué señales empiezan a mostrar Google, la portada y las notas del período.
+              Una lectura editorial de la semana: más alcance, un pico social claro y una oportunidad central para convertir entrada en navegación profunda.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
@@ -511,7 +572,7 @@ export default function ConfidencialLanding() {
               <div className="flex items-center justify-between border-b border-zinc-100 pb-4">
                 <div>
                   <p className="text-sm text-zinc-500">Resumen ejecutivo</p>
-                  <h2 className="text-2xl font-black">Menos alcance, más permanencia</h2>
+                  <h2 className="text-2xl font-black">Más volumen, menor profundidad proporcional</h2>
                 </div>
                 <BarChart3 className="h-7 w-7 text-red-600" />
               </div>
@@ -521,7 +582,7 @@ export default function ConfidencialLanding() {
                 ))}
               </div>
               <div className="mt-5 rounded-2xl bg-red-50 p-4 text-sm leading-relaxed text-red-950">
-                La semana no trajo una ola grande de usuarios, pero sí visitas más largas, más actividad por sesión y una señal orgánica mejor que la anterior.
+                La semana creció por tráfico social, especialmente desde X/Twitter. El desafío es transformar ese alcance en más lectura y recorrido interno.
               </div>
             </div>
           </motion.div>
@@ -537,7 +598,7 @@ export default function ConfidencialLanding() {
             Resumen comparativo del período
           </h2>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-600">
-            Semana analizada: <strong>{periodInfo.current}</strong>. Base de comparación: <strong>{periodInfo.previous}</strong>. La lectura no busca solo decir si “subió” o “bajó”, sino entender qué cambió en la calidad del tráfico.
+            Semana analizada: <strong>{periodInfo.current}</strong>. Base de comparación: <strong>{periodInfo.previous}</strong>. La lectura no busca solo decir si “subió” o “bajó”, sino entender qué cambió en volumen y calidad.
           </p>
         </div>
 
@@ -548,29 +609,55 @@ export default function ConfidencialLanding() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-7xl px-6 py-10 lg:px-8">
+        <div className="rounded-[2rem] border border-zinc-200 bg-white p-6 shadow-sm md:p-8">
+          <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-red-700">Pico del 18M</p>
+              <h2 className="mt-3 text-3xl font-black tracking-tight md:text-5xl">El día que explicó la semana</h2>
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-600 md:text-base">
+                El mayor movimiento del período no fue orgánico: fue social. X/Twitter impulsó el volumen y la nota: "Sospechas: Monteoliva en la mira por la millonaria adjudicación a Médicus" funcionó como principal puerta de entrada.
+              </p>
+            </div>
+            <div className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-4 py-2 text-sm font-bold text-white">
+              <CalendarDays className="h-4 w-4" />
+              18 de mayo
+            </div>
+          </div>
+          <div className="grid gap-4 md:grid-cols-4">
+            {peakKpis.map((item) => (
+              <MiniKpi key={item.label} item={item} />
+            ))}
+          </div>
+          <div className="mt-5 rounded-3xl bg-red-50 p-5 text-sm leading-relaxed text-red-950">
+            El 18M concentró 591 vistas, 329 sesiones y 242 usuarios activos. t.co / referral explicó cerca del 65% de las sesiones del día. Google Organic no lideró en volumen, pero sí mostró mayor calidad de lectura.
+          </div>
+        </div>
+      </section>
+
       <section id="hallazgos" className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
         <div className="mb-8 max-w-3xl">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-red-700">Hallazgos clave</p>
-          <h2 className="mt-3 text-4xl font-black tracking-tight md:text-5xl">No todas las notas cumplen la misma función</h2>
+          <h2 className="mt-3 text-4xl font-black tracking-tight md:text-5xl">La semana tuvo más llegada, pero no toda esa entrada se convirtió en recorrido</h2>
           <p className="mt-4 text-lg leading-relaxed text-zinc-600">
-            Un ranking de vistas cuenta apenas una parte de la historia. Separar alcance, profundidad, puertas de entrada, equilibrio editorial y SEO permite entender qué nota atrajo, cuál retuvo y cuál merece una segunda oportunidad.
+            Un ranking de vistas cuenta apenas una parte. Esta semana separa alcance, lectura, entrada, equilibrio editorial y SEO para entender qué trajo tráfico y qué lo sostuvo.
           </p>
         </div>
         <div className="grid gap-5 md:grid-cols-3">
           <InsightCard
-            icon={TrendingDown}
+            icon={TrendingUp}
             title="Volumen"
-            text="La semana tuvo menos empuje social y no apareció una nota fuerte equivalente a la anterior. Eso explica buena parte de la baja sin reducir el diagnóstico a “cayó todo”."
+            text="Subieron usuarios nuevos, usuarios activos, sesiones, vistas y eventos. El crecimiento fue real y estuvo concentrado principalmente en audiencia argentina."
           />
           <InsightCard
-            icon={Users}
+            icon={AlertTriangle}
             title="Profundidad"
-            text="Llegó menos gente, pero quienes entraron se quedaron más tiempo y dejaron más señales de actividad. La visita fue más chica en escala, pero más valiosa en lectura."
+            text="La interacción bajó de 50,81% a 44,21%. Entró más gente, pero una parte del nuevo tráfico navegó menos o tuvo menor profundidad proporcional."
           />
           <InsightCard
             icon={Search}
-            title="SEO"
-            text="Google ya empezó a mostrar al sitio: 880 apariciones y 54 clics. La portada aparece como marca incipiente y algunas notas muestran señales para construir agenda orgánica."
+            title="Tres roles"
+            text="X/Twitter aceleró el pico, la Home sostuvo la navegación y Google aportó menos volumen pero mayor calidad de lectura."
           />
         </div>
       </section>
@@ -620,9 +707,9 @@ export default function ConfidencialLanding() {
       <section className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
         <div className="mb-8 max-w-3xl">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-red-700">SEO / Search Console</p>
-          <h2 className="mt-3 text-4xl font-black tracking-tight">Visibilidad orgánica inicial</h2>
+          <h2 className="mt-3 text-4xl font-black tracking-tight">Google no explicó el pico, pero dejó oportunidades</h2>
           <p className="mt-4 text-lg leading-relaxed text-zinc-600">
-            El sitio ya aparece en búsquedas: ahora el desafío es que más usuarios elijan entrar y que esa entrada no termine en una visita aislada.
+            El SEO todavía no fue el principal motor de crecimiento semanal. Aun así, algunas páginas ya muestran visibilidad, CTR competitivo y señales para construir vida útil orgánica.
           </p>
         </div>
         <div className="grid gap-4 md:grid-cols-4">
@@ -635,7 +722,7 @@ export default function ConfidencialLanding() {
           ))}
         </div>
         <div className="mt-5 rounded-3xl border border-zinc-200 bg-white p-5 text-sm leading-relaxed text-zinc-700 shadow-sm">
-          Las búsquedas de servicio —un feriado, un nombre propio, una consulta puntual— no reemplazan la identidad política del medio. Pero sí pueden traer lectores desde lugares inesperados y, con buenos enlaces internos, llevarlos hacia notas de mayor peso editorial.
+          La mayor oportunidad aparece en el cruce entre tracción social y búsqueda orgánica: Médicus / salud / adjudicaciones ya mostró volumen, consultas y potencial de sistema relacional.
         </div>
       </section>
 
@@ -646,15 +733,15 @@ export default function ConfidencialLanding() {
               <p className="text-sm font-bold uppercase tracking-[0.2em] text-red-300">Lectura estratégica</p>
               <h2 className="mt-3 text-4xl font-black tracking-tight">Qué patrón aparece</h2>
               <p className="mt-5 text-lg leading-relaxed text-zinc-300">
-                La semana deja una lectura doble: menos alcance general, pero más permanencia. La Home aparece como sistema de navegación y Search Console empieza a mostrar nombres, temas y búsquedas que conviene seguir de cerca.
+                La semana deja una lectura clara: las redes aceleran, la Home retiene y Google madura. La tarea editorial es unir esas tres capas para que el tráfico no quede aislado en una sola nota.
               </p>
             </div>
             <div className="grid gap-4 md:grid-cols-2">
               {[
-                ["Home como sistema", "La portada no fue solo una vidriera: sostuvo vistas, permanencia y recorrido interno."],
-                ["Furlán como arranque rápido", "Publicada el 13 de mayo, llegó enseguida al primer lugar de alcance. La oportunidad está en convertir ese arranque en más interacción."],
-                ["Medicus como línea", "No aparece como una nota aislada: conecta salud, fuerzas federales, Superintendencia y nombres propios con potencial de seguimiento."],
-                ["Servicio como entrada", "Una búsqueda simple también puede abrir la puerta al medio. La clave es que no quede aislada y encuentre caminos hacia la agenda política."],
+                ["X/Twitter como acelerador", "Cuando una nota política o judicial entra en circulación, X/Twitter puede disparar alcance rápidamente."],
+                ["Home como sistema", "La portada no fue solo una vidriera: sostuvo vistas, permanencia, scroll y recorrido interno."],
+                ["Médicus como sistema relacional", "La cobertura sobre salud, adjudicaciones y fuerzas de seguridad apareció en tráfico, scroll y SEO."],
+                ["SEO como maduración", "El pico de la semana vino desde X/Twitter, no desde Google. Pero el tráfico orgánico mostró señales de calidad y contenidos con potencial de crecimiento."],
               ].map(([title, text]) => (
                 <div key={title} className="rounded-3xl bg-white/10 p-5 backdrop-blur">
                   <h3 className="text-lg font-black">{title}</h3>
@@ -671,7 +758,7 @@ export default function ConfidencialLanding() {
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-red-700">Eventos y retención</p>
           <h2 className="mt-3 text-4xl font-black tracking-tight">Medición preliminar de comportamiento</h2>
           <p className="mt-4 text-lg leading-relaxed text-zinc-600">
-            Los eventos muestran pistas de comportamiento: vistas, scroll, engagement, clics y actividad por categorías. Todavía no son una medición completa, pero ayudan a ver cómo se mueve el lector dentro del sitio.
+            Los eventos muestran pistas de comportamiento: vistas, scroll, engagement, clics y actividad por categorías. Ayudan a separar simple entrada de lectura más profunda.
           </p>
         </div>
         <div className="grid gap-4 md:grid-cols-4">
@@ -684,7 +771,7 @@ export default function ConfidencialLanding() {
           ))}
         </div>
         <div className="mt-5 rounded-3xl border border-amber-200 bg-amber-50 p-5 text-sm leading-relaxed text-amber-950">
-          
+        
         </div>
       </section>
 
@@ -695,11 +782,10 @@ export default function ConfidencialLanding() {
         </div>
         <div className="grid gap-4 md:grid-cols-5">
           {[
-            ["01", "Revisar notas que arrancan fuerte pero no convierten bien la visita"],
-            ["02", "Convertir entradas desde Google en recorridos dentro del sitio"],
-            ["03", "Profundizar líneas que combinan lectura, SEO y agenda política"],
-            ["04", "Trabajar títulos y snippets (primeros párrafos, info que muestra google), donde Google ya muestra al medio"],
-            ["05", "Ordenar la medición para distinguir lectura real de simples etiquetas (maximizar recorrido)"],
+            ["01", "Convertir notas de alto alcance en recorridos internos"],
+            ["02", "Fortalecer el sistema relacional: Médicus / salud / adjudicaciones"],
+            ["03", "Optimizar Home, privilegios empresariales vinculados al poder político y notas similares a Médicus para mejorar CTR orgánico"],
+            ["04", "Volver a mover las notas que la audiencia leyó mejor y conectarlas con contenidos relacionados"],
           ].map(([number, text]) => (
             <div key={number} className="rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm">
               <p className="text-sm font-black text-amber-700">{number}</p>
